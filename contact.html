@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | ISL Africa</title>
+  <meta name="description" content="Contactez ISL Africa à Abidjan : téléphone 0708556797, e-mail isl.africa@gmail.com, formulaire de contact et WhatsApp.">
+  <meta name="theme-color" content="#08265A">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ISL Africa">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Contact | ISL Africa">
+  <meta property="og:description" content="Contactez ISL Africa à Abidjan : téléphone 0708556797, e-mail isl.africa@gmail.com, formulaire de contact et WhatsApp.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ===== EN-TÊTE ===== -->
+<div class="bandeau-info">
+  <div class="conteneur">
+    <ul>
+      <li><a href="tel:+2250708556797">Tél. 0708556797</a></li>
+      <li><a href="mailto:isl.africa@gmail.com">isl.africa@gmail.com</a></li>
+    </ul>
+    <span>Abidjan – Côte d'Ivoire</span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="conteneur barre">
+    <a href="index.html" class="logo" aria-label="ISL Africa, retour à l'accueil">
+      <img src="assets/images/logo.png" alt="ISL Africa" width="96" height="60">
+      <span class="logo-texte">International Service<br>Logistique Africa</span>
+    </a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="apropos.html">À propos</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html" class="menu-contact" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section class="entete-page">
+    <div class="conteneur">
+      <h1>Contact</h1>
+      <p>Une question ? Écrivez-nous, nous vous répondrons dans les meilleurs délais.</p>
+    </div>
+  </section>
+
+  <section class="section" id="formulaire">
+    <div class="conteneur deux-colonnes colonnes-contact">
+
+      <!-- ===== COORDONNÉES ===== -->
+      <div>
+        <h2>Nos coordonnées</h2>
+        <ul class="coordonnees">
+          <li>
+            <div class="pastille"><img src="assets/icons/telephone.svg" alt="" width="22" height="22"></div>
+            <div><span class="etiquette">Téléphone</span><a href="tel:+2250708556797">0708556797</a></div>
+          </li>
+          <li>
+            <div class="pastille"><img src="assets/icons/email.svg" alt="" width="22" height="22"></div>
+            <div><span class="etiquette">Adresse e-mail</span><a href="mailto:isl.africa@gmail.com">isl.africa@gmail.com</a></div>
+          </li>
+          <li>
+            <div class="pastille"><img src="assets/icons/localisation.svg" alt="" width="22" height="22"></div>
+            <div><span class="etiquette">Localisation</span>Abidjan – Côte d'Ivoire</div>
+          </li>
+        </ul>
+        <a class="btn btn-whatsapp" href="https://wa.me/2250708556797?text=Bonjour%20ISL%20Africa%2C%20je%20souhaite%20obtenir%20des%20informations%20concernant%20vos%20services." target="_blank" rel="noopener">
+          <img src="assets/icons/whatsapp.svg" alt="" width="22" height="22"> Contactez-nous sur WhatsApp
+        </a>
+        <p class="note-whatsapp">Le lien ouvre WhatsApp avec un message prêt à envoyer.</p>
+      </div>
+
+      <!-- ===== FORMULAIRE ===== -->
+      <div class="carte-formulaire">
+        <h2>Formulaire de contact</h2>
+        <p class="sans-js" id="avis-sans-js"><strong>JavaScript est désactivé.</strong> Le formulaire a besoin de JavaScript pour préparer votre message WhatsApp. Vous pouvez aussi utiliser le bouton WhatsApp ou nous appeler au 0708556797.</p>
+        <form id="formulaire-contact" class="formulaire" action="#" method="post" novalidate>
+          <div class="champ">
+            <label for="nom_prenom">Nom complet <span class="oblig" aria-hidden="true">*</span></label>
+            <input type="text" id="nom_prenom" name="nom_prenom" maxlength="120" autocomplete="name" required aria-describedby="err-nom_prenom">
+            <span class="erreur" id="err-nom_prenom" data-erreur="nom_prenom"></span>
+          </div>
+          <div class="champ">
+            <label for="email">Adresse e-mail <span class="oblig" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" maxlength="150" autocomplete="email" required aria-describedby="err-email">
+            <span class="erreur" id="err-email" data-erreur="email"></span>
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone <span class="oblig" aria-hidden="true">*</span></label>
+            <input type="tel" id="telephone" name="telephone" maxlength="20" autocomplete="tel" inputmode="tel" required aria-describedby="err-telephone">
+            <span class="erreur" id="err-telephone" data-erreur="telephone"></span>
+          </div>
+          <div class="champ">
+            <label for="objet">Objet <span class="oblig" aria-hidden="true">*</span></label>
+            <input type="text" id="objet" name="objet" maxlength="150" required aria-describedby="err-objet">
+            <span class="erreur" id="err-objet" data-erreur="objet"></span>
+          </div>
+          <div class="champ">
+            <label for="message">Message <span class="oblig" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" maxlength="3000" required aria-describedby="err-message"></textarea>
+            <span class="erreur" id="err-message" data-erreur="message"></span>
+          </div>
+<button type="submit" class="btn btn-rouge" id="bouton-envoyer">Envoyer sur WhatsApp</button>
+          <p id="resultat-formulaire" class="resultat" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== PIED DE PAGE ===== -->
+<footer class="site-footer">
+  <div class="conteneur pied-grille">
+    <div>
+      <img src="assets/images/logo.png" alt="ISL Africa" width="115" height="72" class="logo-pied" loading="lazy">
+      <p>Votre partenaire logistique et multi-services pour la performance de votre entreprise.</p>
+    </div>
+    <div>
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Nos domaines</h3>
+      <ul>
+        <li><a href="services.html#achats">Achats, négoce &amp; fournitures</a></li>
+        <li><a href="services.html#transit">Transit import-export</a></li>
+        <li><a href="services.html#locations">Locations &amp; ventes</a></li>
+        <li><a href="services.html#conseil">Conseil en gestion de parc &amp; risques divers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="tel:+2250708556797">0708556797</a></li>
+        <li><a href="mailto:isl.africa@gmail.com">isl.africa@gmail.com</a></li>
+        <li>Abidjan – Côte d'Ivoire</li>
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">© <span class="annee">2026</span> ISL Africa – International Service Logistique Africa. Tous droits réservés.</p>
+</footer>
+
+<!-- ===== BOUTON WHATSAPP (présent sur les quatre pages) ===== -->
+<a class="whatsapp-flottant" href="https://wa.me/2250708556797?text=Bonjour%20ISL%20Africa%2C%20je%20souhaite%20obtenir%20des%20informations%20concernant%20vos%20services." target="_blank" rel="noopener" aria-label="Écrire à ISL Africa sur WhatsApp (s'ouvre dans un nouvel onglet)">
+  <img src="assets/icons/whatsapp.svg" alt="" width="28" height="28"><span>WhatsApp</span>
+</a>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>

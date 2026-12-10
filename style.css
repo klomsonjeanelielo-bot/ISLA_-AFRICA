@@ -1,0 +1,456 @@
+
+
+/* ---------- 1. BASE ---------- */
+:root {
+  --marine: #08265A;
+  --marine-fonce: #061B40;
+  --marine-clair: #0E3578;
+  --rouge: #E31825;
+  --rouge-fonce: #BF111C;
+  --blanc: #FFFFFF;
+  --gris: #F3F6FA;
+  --gris-bordure: #DCE3EE;
+  --texte: #1B2436;
+  --texte-doux: #4D5A72;
+  --whatsapp: #128C4A;
+  --whatsapp-fonce: #0E7139;
+  --rayon: 12px;
+  --ombre: 0 8px 24px rgba(8, 38, 90, .10);
+  --ombre-forte: 0 14px 34px rgba(8, 38, 90, .18);
+  --largeur: 1160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--texte);
+  background: var(--blanc);
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--marine); }
+a:hover { color: var(--rouge); }
+h1, h2, h3 { color: var(--marine); line-height: 1.2; margin: 0 0 .6em; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.8rem, 4.4vw, 2.85rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+ul { margin: 0; padding: 0; list-style: none; }
+.conteneur { width: 100%; max-width: var(--largeur); margin: 0 auto; padding: 0 22px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--rouge);
+  outline-offset: 2px;
+}
+
+/* Lien d'accès rapide au contenu (clavier et lecteurs d'écran) */
+.lien-evitement {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--rouge);
+  color: var(--blanc);
+  font-weight: 700;
+  border-radius: 0 0 var(--rayon) var(--rayon);
+  text-decoration: none;
+}
+.lien-evitement:focus { top: 0; color: var(--blanc); }
+
+/* ---------- 2. BOUTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-rouge { background: var(--rouge); color: var(--blanc); box-shadow: 0 6px 16px rgba(227, 24, 37, .28); }
+.btn-rouge:hover { background: var(--rouge-fonce); color: var(--blanc); }
+.btn-marine { background: var(--marine); color: var(--blanc); }
+.btn-marine:hover { background: var(--marine-fonce); color: var(--blanc); }
+.btn-contour { background: transparent; color: var(--blanc); border-color: rgba(255, 255, 255, .7); }
+.btn-contour:hover { background: var(--blanc); color: var(--marine); }
+.btn-whatsapp { background: var(--whatsapp); color: var(--blanc); }
+.btn-whatsapp:hover { background: var(--whatsapp-fonce); color: var(--blanc); }
+.boutons { display: flex; flex-wrap: wrap; gap: 14px; }
+button[disabled] { opacity: .65; cursor: wait; transform: none; }
+
+/* ---------- 3. BANDEAU D'INFORMATION ET EN-TÊTE ---------- */
+.bandeau-info { background: var(--marine-fonce); color: #D6DFF0; font-size: .875rem; }
+.bandeau-info .conteneur { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+.bandeau-info ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.bandeau-info a { color: #D6DFF0; text-decoration: none; }
+.bandeau-info a:hover { color: var(--blanc); text-decoration: underline; }
+
+.site-header { position: sticky; top: 0; z-index: 100; background: var(--blanc); box-shadow: 0 2px 12px rgba(8, 38, 90, .10); }
+.barre { display: flex; align-items: center; justify-content: space-between; min-height: 82px; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo img { height: 60px; width: auto; }
+.logo-texte {
+  padding-left: 14px;
+  border-left: 2px solid var(--gris-bordure);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--marine);
+}
+.menu { display: flex; gap: 6px; }
+.menu a {
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: var(--marine);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.menu a:hover { background: var(--gris); color: var(--rouge); }
+.menu a[aria-current="page"] { background: var(--marine); color: var(--blanc); }
+.menu a.menu-contact { background: var(--rouge); color: var(--blanc); margin-left: 6px; }
+.menu a.menu-contact:hover { background: var(--rouge-fonce); color: var(--blanc); }
+.menu a.menu-contact[aria-current="page"] { background: var(--rouge-fonce); }
+
+.burger {
+  display: none;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bordure);
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+.burger span { display: block; height: 3px; margin: 4px 0; background: var(--marine); border-radius: 2px; transition: transform .25s, opacity .25s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 4. ACCUEIL : GRANDE BANNIÈRE ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--blanc);
+  background:
+    radial-gradient(900px 500px at 85% 20%, rgba(255, 255, 255, .08), transparent 60%),
+    linear-gradient(135deg, var(--marine-fonce) 0%, var(--marine) 55%, var(--marine-clair) 100%);
+}
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--rouge); }
+.hero-grille { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+.hero .sur-titre { color: #FF8A92; }
+.hero h1 { color: var(--blanc); font-size: clamp(1.9rem, 4.2vw, 3rem); margin-bottom: .55em; }
+.hero h1 .accent { background: linear-gradient(transparent 88%, var(--rouge) 88%); padding-bottom: 2px; }
+.hero-intro { font-size: 1.1rem; color: #DCE5F5; max-width: 34em; margin-bottom: 1.4em; }
+.hero-domaines { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.8em; }
+.hero-domaines li { padding: 5px 14px; font-size: .85rem; font-weight: 600; color: var(--blanc); background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; }
+.hero-image { position: relative; margin: 0 14px 14px 0; }
+.hero-image::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 3px solid var(--rouge); border-radius: 20px; }
+.hero-image img { position: relative; width: 100%; border-radius: 18px; box-shadow: var(--ombre-forte); }
+
+/* ---------- 5. SECTIONS COMMUNES ---------- */
+.section { padding: 84px 0; }
+.section.grise { background: var(--gris); }
+.section.marine { background: var(--marine); color: var(--blanc); }
+.section.marine h2, .section.marine h3 { color: var(--blanc); }
+.sur-titre { margin: 0 0 8px; color: var(--rouge); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .82rem; }
+.chapeau { max-width: 44em; margin: -14px auto 36px; text-align: center; color: var(--texte-doux); }
+.section.marine .chapeau { color: #D3DDF0; }
+
+/* Titre centré avec traits rouges de chaque côté */
+.titre-lignes { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: center; margin-bottom: 40px; }
+.titre-lignes::before, .titre-lignes::after { content: ""; flex: 0 1 90px; height: 3px; background: var(--rouge); border-radius: 2px; }
+
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.grille-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.image-arrondie { width: 100%; border-radius: 18px; box-shadow: var(--ombre); }
+
+/* Cartes de l'aperçu des services */
+.grille-cartes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.carte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 22px 26px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bordure);
+  border-bottom: 4px solid var(--rouge);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  transition: transform .25s, box-shadow .25s;
+}
+.carte:hover { transform: translateY(-5px); box-shadow: var(--ombre-forte); }
+.pastille { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 16px; background: var(--gris); border-radius: 50%; }
+.pastille img { width: 46px; height: 46px; }
+.carte h3 { min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
+.carte p { color: var(--texte-doux); flex: 1; font-size: .95rem; }
+.lien-fleche { font-weight: 700; text-decoration: none; }
+.lien-fleche::after { content: " →"; transition: margin-left .2s; }
+.lien-fleche:hover::after { margin-left: 4px; }
+
+/* Mission et vision (accueil) */
+.mini-cartes { display: grid; gap: 18px; }
+.mini-carte { padding: 22px 24px; background: var(--gris); border-left: 6px solid var(--rouge); border-radius: var(--rayon); }
+.mini-carte h3 { margin-bottom: .35em; }
+.mini-carte p { margin: 0; color: var(--texte-doux); font-size: .97rem; }
+
+/* Liste « Pourquoi choisir » et « Engagements » */
+.liste-avantages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.liste-avantages li {
+  padding: 24px 16px 20px;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--blanc);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: var(--rayon);
+}
+.liste-avantages li::before {
+  content: "✓";
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--rouge);
+  color: var(--blanc);
+  font-size: 1.15rem;
+}
+
+/* Appel à contacter (accueil) */
+.appel {
+  position: relative;
+  padding: 80px 0;
+  text-align: center;
+  color: var(--blanc);
+  background: var(--marine-fonce) url("../assets/images/bandeau.jpg") center / cover no-repeat;
+}
+.appel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(6, 27, 64, .88), rgba(8, 38, 90, .9)); }
+.appel .conteneur { position: relative; }
+.appel h2 { color: var(--blanc); }
+.appel p { max-width: 38em; margin: 0 auto 1.6em; color: #DCE5F5; }
+.appel .boutons { justify-content: center; }
+
+/* En-tête des pages intérieures */
+.entete-page {
+  position: relative;
+  padding: 68px 0 64px;
+  color: var(--blanc);
+  background:
+    radial-gradient(700px 320px at 90% 0%, rgba(255, 255, 255, .09), transparent 65%),
+    linear-gradient(135deg, var(--marine-fonce), var(--marine));
+}
+.entete-page::after { content: ""; position: absolute; left: 0; bottom: 0; width: 160px; height: 5px; background: var(--rouge); }
+.entete-page h1 { color: var(--blanc); margin-bottom: .25em; }
+.entete-page p { margin: 0; font-size: 1.15rem; color: #DCE5F5; }
+
+/* ---------- 6. PAGE À PROPOS ---------- */
+.bloc-texte { padding: 32px; background: var(--blanc); border: 1px solid var(--gris-bordure); border-left: 8px solid var(--rouge); border-radius: 14px; box-shadow: var(--ombre); }
+.bloc-texte p { margin: 0; color: var(--texte-doux); }
+.bloc-icone { width: 48px; height: 48px; margin-bottom: 12px; }
+.grille-valeurs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.valeur { padding: 28px 22px; text-align: center; background: var(--gris); border-top: 4px solid var(--marine); border-radius: var(--rayon); }
+.valeur h3 { color: var(--rouge); }
+.valeur p { margin: 0; color: var(--texte-doux); font-size: .95rem; }
+
+/* ---------- 7. PAGE SERVICES ---------- */
+.liste-services { display: grid; gap: 72px; }
+.service { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; scroll-margin-top: 110px; }
+.service.inverse .service-image { order: 2; }
+.service-image { position: relative; }
+.service-image img { width: 100%; border-radius: 18px; box-shadow: var(--ombre-forte); }
+.service-image::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: -8px; height: 8px; background: var(--rouge); border-radius: 0 0 12px 12px; }
+.service-entete { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.service-entete .pastille { flex: none; width: 60px; height: 60px; margin: 0; }
+.service-entete .pastille img { width: 34px; height: 34px; }
+.service-entete h2 { margin: 0; }
+.service-numero { margin: 0 0 4px; color: var(--rouge); font-weight: 800; letter-spacing: .1em; font-size: .82rem; }
+.service-texte > p { color: var(--texte-doux); }
+.besoins-titre { margin: 18px 0 8px; font-size: 1rem; color: var(--marine); }
+.besoins { margin-bottom: 24px; }
+.besoins li { position: relative; padding: 5px 0 5px 30px; color: var(--texte); }
+.besoins li::before { content: "✓"; position: absolute; left: 0; top: 6px; display: grid; place-items: center; width: 20px; height: 20px; font-size: .75rem; font-weight: 800; color: var(--blanc); background: var(--rouge); border-radius: 50%; }
+
+/* ---------- 8. PAGE CONTACT ---------- */
+.colonnes-contact { align-items: start; gap: 48px; }
+.coordonnees { margin-bottom: 26px; }
+.coordonnees li { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--gris-bordure); }
+.coordonnees .pastille { flex: none; width: 48px; height: 48px; margin: 0; }
+.coordonnees .pastille img { width: 22px; height: 22px; }
+.etiquette { display: block; font-weight: 700; color: var(--rouge); font-size: .88rem; }
+.coordonnees a { font-weight: 600; overflow-wrap: anywhere; }
+.note-whatsapp { margin: 12px 0 0; font-size: .9rem; color: var(--texte-doux); }
+.carte-formulaire { padding: 32px; background: var(--gris); border: 1px solid var(--gris-bordure); border-top: 5px solid var(--rouge); border-radius: 14px; }
+.carte-formulaire h2 { font-size: 1.5rem; }
+
+.formulaire .champ { margin-bottom: 18px; }
+.formulaire label { display: block; margin-bottom: 6px; font-weight: 700; color: var(--marine); }
+.formulaire .oblig { color: var(--rouge); }
+.formulaire input[type="text"],
+.formulaire input[type="email"],
+.formulaire input[type="tel"],
+.formulaire textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #A9B6CC;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem; /* 16 px : évite le zoom automatique sur iPhone */
+  color: var(--texte);
+  background: var(--blanc);
+}
+.formulaire input:focus, .formulaire textarea:focus { border-color: var(--marine); }
+.formulaire textarea { resize: vertical; min-height: 140px; }
+.formulaire .invalide { border-color: var(--rouge); box-shadow: 0 0 0 1px var(--rouge); }
+.erreur { display: block; margin-top: 4px; font-size: .88rem; font-weight: 600; color: var(--rouge-fonce); }
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.resultat { margin: 0; }
+.resultat.succes, .resultat.echec { margin-top: 18px; padding: 14px 16px; border-radius: 10px; font-weight: 600; }
+.resultat.succes { background: #E6F5EC; border: 1px solid #1B8A4B; color: #0E5A2E; }
+.resultat.echec { background: #FDECEE; border: 1px solid var(--rouge); color: var(--rouge-fonce); }
+.sans-js { padding: 12px 14px; background: #FFF6E0; border: 1px solid #E0B24A; border-radius: 10px; font-size: .92rem; }
+
+/* ---------- 9. PIED DE PAGE ET BOUTON WHATSAPP ---------- */
+.site-footer { background: var(--marine); color: #D3DCEE; }
+.site-footer a { color: #D3DCEE; text-decoration: none; }
+.site-footer a:hover { color: var(--blanc); text-decoration: underline; }
+.site-footer h3 { color: var(--blanc); font-size: 1.05rem; position: relative; padding-bottom: 10px; margin-bottom: 14px; }
+.site-footer h3::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 3px; background: var(--rouge); }
+.pied-grille { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr; gap: 40px; padding-top: 56px; padding-bottom: 36px; }
+.pied-grille li { padding: 4px 0; }
+.logo-pied { height: 72px; width: auto; margin-bottom: 14px; background: var(--blanc); padding: 6px 10px; border-radius: 8px; }
+.copyright { position: relative; overflow: hidden; margin: 0; padding: 18px 90px; text-align: center; font-size: .88rem; background: var(--marine-fonce); }
+.copyright::after { content: ""; position: absolute; right: 0; bottom: 0; width: 70px; height: 100%; background: var(--rouge); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+.whatsapp-flottant {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 22px 0 16px;
+  background: var(--whatsapp);
+  color: var(--blanc);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+  transition: background-color .2s, transform .2s;
+}
+.whatsapp-flottant:hover { background: var(--whatsapp-fonce); color: var(--blanc); transform: translateY(-2px); }
+.whatsapp-flottant img { width: 28px; height: 28px; }
+
+/* ---------- 10. ANIMATIONS DISCRÈTES ---------- */
+.anim { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.anim.visible { opacity: 1; transform: none; }
+
+/* ---------- 11. ADAPTATION TABLETTE ET SMARTPHONE ---------- */
+
+/* Tablette large (jusqu'à 1024 px) */
+@media (max-width: 1024px) {
+  .grille-cartes { grid-template-columns: repeat(2, 1fr); }
+  .liste-avantages { grid-template-columns: repeat(3, 1fr); }
+  .liste-avantages li:nth-child(4) { grid-column: 1 / 2; }
+  .grille-valeurs { grid-template-columns: repeat(2, 1fr); }
+  .pied-grille { grid-template-columns: 1fr 1fr; }
+  .pied-grille > div:first-child { grid-column: 1 / -1; }
+  .logo-texte { display: none; }
+}
+
+/* Tablette (jusqu'à 900 px) */
+@media (max-width: 900px) {
+  .hero-grille { grid-template-columns: 1fr; gap: 40px; padding-top: 44px; padding-bottom: 56px; }
+  .hero-image { max-width: 480px; margin-left: auto; margin-right: auto; width: calc(100% - 14px); }
+  .deux-colonnes, .service { grid-template-columns: 1fr; gap: 32px; }
+  .service.inverse .service-image { order: 0; }
+  .liste-services { gap: 56px; }
+}
+
+/* Smartphone (jusqu'à 768 px) */
+@media (max-width: 768px) {
+  .bandeau-info { display: none; }
+  .section { padding: 56px 0; }
+  .barre { min-height: 72px; }
+  .logo img { height: 52px; }
+
+  /* Menu burger */
+  .burger { display: block; }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 22px 18px;
+    background: var(--blanc);
+    border-top: 1px solid var(--gris-bordure);
+    box-shadow: 0 14px 22px rgba(8, 38, 90, .14);
+  }
+  .menu.ouvert { display: flex; }
+  .menu a { padding: 14px 18px; min-height: 48px; }
+  .menu a.menu-contact { margin: 4px 0 0; text-align: center; }
+
+  .grille-deux { grid-template-columns: 1fr; }
+  .titre-lignes::before, .titre-lignes::after { flex-basis: 28px; }
+  .entete-page { padding: 48px 0 46px; }
+  .liste-avantages { grid-template-columns: repeat(2, 1fr); }
+  .liste-avantages li:nth-child(4) { grid-column: auto; }
+  .liste-avantages li:last-child { grid-column: 1 / -1; }
+  .appel { padding: 60px 0; }
+  .site-footer { padding-bottom: 76px; } /* laisse la place au bouton WhatsApp */
+}
+
+/* Petit smartphone (jusqu'à 520 px) */
+@media (max-width: 520px) {
+  .conteneur { padding: 0 18px; }
+  .grille-cartes, .grille-valeurs { grid-template-columns: 1fr; }
+  .carte h3 { min-height: 0; }
+  .btn { width: 100%; }
+  .liste-avantages { grid-template-columns: 1fr; }
+  .pied-grille { grid-template-columns: 1fr; gap: 26px; }
+  .carte-formulaire, .bloc-texte { padding: 22px; }
+  .copyright { padding: 18px 56px 18px 18px; }
+  .copyright::after { width: 40px; }
+  /* Le bouton WhatsApp devient une pastille ronde pour ne pas gêner la lecture */
+  .whatsapp-flottant { padding: 0; width: 58px; height: 58px; justify-content: center; }
+  .whatsapp-flottant span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .whatsapp-flottant img { width: 32px; height: 32px; }
+}
+
+/* Respecte le choix des personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .carte, .menu a, .whatsapp-flottant, .burger span { transition: none; }
+  .btn:hover, .carte:hover, .whatsapp-flottant:hover { transform: none; }
+  .anim { opacity: 1; transform: none; transition: none; }
+}
+
+/* Éléments masqués par le script */
+[hidden] { display: none !important; }
