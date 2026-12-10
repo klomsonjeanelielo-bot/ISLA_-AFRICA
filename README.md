@@ -1,2 +1,2 @@
-# islAfrica
+# islaAFRICA
 Site web officiel de ISLAFRICA
